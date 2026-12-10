@@ -80,7 +80,7 @@ for idx, (day, sub, accent, focus, mid) in enumerate(DAYS, 1):
     # Daily flow card
     flow = [
         ("7 AM", "Wake up"),
-        ("8 AM", "Gym / workout"),
+        ("8 AM", "Pickleball (workout)"),
         ("AM", mid),
         ("1 PM", "Paayo Café: quality & posting"),
         ("9 PM", "Head home"),
