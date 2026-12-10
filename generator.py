@@ -106,8 +106,11 @@ for idx, (day, sub, accent, focus, mid) in enumerate(DAYS, 1):
     bh = 96
     d.rounded_rectangle([X - 20, y, W - X + 20, y + bh], 30, fill=A)
     s = DATA["bills"]
-    fnt = f("Inter-Bold.otf", 34)
-    d.text(((W - text_w(d, s, fnt)) / 2, y + 28), s, font=fnt, fill=(16, 16, 20))
+    size = 34  # shrink the banner text until it fits the band
+    while size > 22 and text_w(d, s, f("Inter-Bold.otf", size)) > (W - 2 * X):
+        size -= 1
+    fnt = f("Inter-Bold.otf", size)
+    d.text(((W - text_w(d, s, fnt)) / 2, y + (bh - size) / 2 - 3), s, font=fnt, fill=(16, 16, 20))
 
     img.save(f"{OUT}/{day.title()}.png", optimize=True)
     print("saved", day, "bottom at", y + bh)
